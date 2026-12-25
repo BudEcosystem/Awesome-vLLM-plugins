@@ -75,7 +75,13 @@ Plugins that provide inference optimizations, speculative decoding, parallelism 
 
 ## ⚙️ Feature / IO / Integration Plugins
 
-Plugins that focus on **features**, **scheduling**, **logging**, or **IO processing** rather than new hardware or models. Many of these are small code packages that hook into:
+Plugins that focus on **features**, **scheduling**, **logging**, or **IO processing** rather than new hardware or models.
+
+| Plugin | Name | Repository | Notes |
+| ------ | ---- | ---------- | ----- |
+| 🧠 **Open Neural Bus (ONB)** | open-neural-bus | [![GitHub](https://img.shields.io/badge/GitHub-repo-black?logo=github)](https://github.com/jrvrc/open-neural-bus) | Out-of-tree vLLM V1 plugin for frozen-trunk (`0 -> L_fork`) sensor taps, fail-closed signed Ed25519 `LoRA[> L_fork]` cartridge resolution, and stateful logits processing (IDLE zero-drift, `SECURITY_OVERRIDE` immediate EOS, `onb.schema.v2` dynamic XGrammar). General plugin registering `vllm.general_plugins` (`ONBForCausalLM` + `onb_lora_resolver`) and `vllm.logits_processors` (`ONBLogitsProcessor`). `pip install "open-neural-bus[vllm]"`; vLLM >= 0.6.0 (certified on 0.10.2). [Docs](https://github.com/jrvrc/open-neural-bus/blob/main/docs/VLLM_PLUGIN.md). |
+
+Many of these are small code packages that hook into:
 
 - 🔧 `vllm.general_plugins` – for patches and model registration.
 - 📥 `vllm.io_processor_plugins` – for custom request pre/post‑processing.
