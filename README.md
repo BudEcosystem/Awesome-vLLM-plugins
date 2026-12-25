@@ -69,6 +69,7 @@ Plugins that provide inference optimizations, speculative decoding, parallelism 
 | Plugin | Name | Repository | Notes |
 | ------ | ---- | ---------- | ----- |
 | ❄️ **Arctic Inference** | arctic-inference | [![GitHub](https://img.shields.io/badge/GitHub-repo-black?logo=github)](https://github.com/snowflakedb/ArcticInference) | Snowflake's comprehensive optimization suite: Arctic Ulysses (sequence parallelism), Shift Parallelism, speculative decoding (Arctic Speculator, Suffix Decoding), SwiftKV, and 16x faster embeddings. Achieves 3.4x faster request completion. |
+| 🔤 **tuetoken** | tuetoken | [![GitHub](https://img.shields.io/badge/GitHub-repo-black?logo=github)](https://github.com/tuetoken-org/tuetoken) | Rust/SIMD BPE tokenizer that speeds up vLLM tokenization and detokenization (4.5 GB/s cold, up to 9 GB/s warm encode). General plugin: adds `--tokenizer-mode tuetoken`, or set `VLLM_USE_TUETOKEN=1` to accelerate every HF-backed tokenizer mode plus `DecodeStream` incremental detokenization. Token-for-token identical to HF `transformers` tokenizers (Llama, Qwen, Mistral, DeepSeek, Gemma, …), falls back to stock HF on unsupported models. `pip install tuetoken`. |
 
 
 
